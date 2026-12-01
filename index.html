@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12 Week Skill Tracker</title>
+<meta name="description" content="12 Week Skill Tracker: a day-by-day bank exam prep checklist with mock score and mistake tracking.">
+<meta name="theme-color" content="#2a6f97">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+<h1>12 Week Skill Tracker</h1>
+<p class="sub">Your daily checklist, mock scores and mistake log for bank exam prep.</p>
+<p class="acct ok" id="acct">Your progress saves in this browser. Use Export backup at the bottom to keep a copy.</p>
+<noscript><p class="noscript">Please enable JavaScript to use the tracker.</p></noscript>
+
+<div class="card">
+  <div class="row">
+    <label>Plan start date<input type="date" id="start"></label>
+    <button class="btn" id="goToday">Jump to today</button>
+  </div>
+  <div class="bar" role="progressbar" aria-label="Overall progress" id="pbar"><i></i></div>
+  <div class="stats" id="stats"></div>
+</div>
+
+<nav role="tablist">
+  <button role="tab" data-t="today" aria-selected="true">Today</button>
+  <button role="tab" data-t="plan" aria-selected="false">Full plan</button>
+  <button role="tab" data-t="mocks" aria-selected="false">Mock scores</button>
+  <button role="tab" data-t="mist" aria-selected="false">Mistake log</button>
+</nav>
+
+<section id="today"></section>
+
+<section id="plan" hidden>
+  <div class="weeks" id="weeks"></div>
+  <div id="days"></div>
+  <details class="card"><summary><b>Daily routine (about 3 hours)</b></summary>
+  <ul class="rt"><li>Quant: 50 min</li><li>Reasoning: 50 min</li><li>English: 40 min</li><li>Current affairs or banking awareness: 25 min</li><li>Review mistakes: 15 min</li><li>On mock days, take the mock instead of the subject blocks, then review it.</li></ul></details>
+</section>
+
+<section id="mocks" hidden>
+  <div class="card">
+    <h2>Add a mock score</h2>
+    <div class="row">
+      <label>Date<input type="date" id="md"></label>
+      <label>Mock name<input type="text" id="mn" placeholder="Prelims mock 3"></label>
+      <label>Score<input type="number" id="ms" min="0"></label>
+      <label>Out of<input type="number" id="mo" value="100" min="1"></label>
+    </div>
+    <button class="btn p" id="addMock">Save score</button>
+  </div>
+  <div class="card"><h2>Score trend</h2><div id="chart"></div></div>
+  <div class="card tw" id="mlist"></div>
+</section>
+
+<section id="mist" hidden>
+  <div class="card">
+    <h2>Log a mistake</h2>
+    <div class="row">
+      <label>Topic<input type="text" id="xt" placeholder="Seating arrangement"></label>
+      <label>Why did you miss it?
+        <select id="xr"><option>Concept gap</option><option>Calculation error</option><option>Rushed reading</option><option>Time management</option></select></label>
+    </div>
+    <div class="row"><label>Note<input type="text" id="xn" placeholder="What will you do differently?"></label></div>
+    <button class="btn p" id="addMist">Save mistake</button>
+  </div>
+  <div class="card tw" id="xlist"></div>
+</section>
+
+<div class="card"><h2>Backup</h2><p class="sub">Download your data, or restore it on another device.</p>
+<div class="row"><button class="btn p" id="exportBtn" type="button">Export backup</button>
+<label class="btn">Import backup<input type="file" id="importFile" accept="application/json" hidden></label></div></div>
+<p class="foot">Check your exam’s latest official notice and adjust topics and timings. Progress is stored in this browser only. v1.0.0</p>
+</main>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
